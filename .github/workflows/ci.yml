@@ -1,0 +1,27 @@
+name: AIRX Model Gate CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - airx-mg-0.1-devlab01
+
+permissions:
+  contents: read
+
+jobs:
+  policy-contract:
+    name: Policy and secret contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest pyyaml
+      - name: Verify no secrets in tracked baseline
+        run: python scripts/verify_no_secrets.py
+      - name: Validate policy contracts
+        run: pytest -q tests/test_policy_contract.py

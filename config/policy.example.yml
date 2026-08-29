@@ -1,0 +1,74 @@
+version: "0.1"
+
+default_route: "airx/auto"
+deny_unknown_models: true
+deny_direct_openrouter_model_ids: true
+require_local_gateway_token: true
+
+bind:
+  host: "127.0.0.1"
+  port: 8787
+
+budgets:
+  currency: "USD"
+  aggregate_paid_daily_usd: 2.00
+  aggregate_paid_monthly_usd: 30.00
+
+key_profiles:
+  free_k1:
+    environment_variable: "OPENROUTER_K1"
+    allow_paid: false
+  coding_k2:
+    environment_variable: "OPENROUTER_K2"
+    allow_paid: true
+    daily_paid_usd: 1.25
+    monthly_paid_usd: 18.00
+  reasoning_k3:
+    environment_variable: "OPENROUTER_K3"
+    allow_paid: true
+    daily_paid_usd: 0.75
+    monthly_paid_usd: 12.00
+
+routes:
+  "airx/free-code":
+    mode: "free_only"
+    key_profile: "free_k1"
+    primary_model: "cohere/north-mini-code:free"
+    fallback_models:
+      - "inclusionai/ling-3.0-flash-fin:free"
+      - "minimax/minimax-m3:free"
+    max_output_tokens: 4096
+    allow_stream: true
+  "airx/free-reasoning":
+    mode: "free_only"
+    key_profile: "free_k1"
+    primary_model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    fallback_models:
+      - "nvidia/nemotron-3-super-120b-a12b:free"
+    max_output_tokens: 6144
+    allow_stream: true
+  "airx/coding":
+    mode: "paid_capped"
+    key_profile: "coding_k2"
+    primary_model: "qwen/qwen3.8-27b"
+    fallback_models:
+      - "deepseek/deepseek-v4-flash"
+    max_output_tokens: 8192
+    allow_stream: true
+  "airx/reasoning":
+    mode: "paid_capped"
+    key_profile: "reasoning_k3"
+    primary_model: "deepseek/deepseek-v4-flash-0731"
+    fallback_models:
+      - "google/gemini-3.7-flash"
+    max_output_tokens: 12288
+    allow_stream: true
+  "airx/auto":
+    mode: "free_only"
+    key_profile: "free_k1"
+    primary_model: "cohere/north-mini-code:free"
+    fallback_models:
+      - "inclusionai/ling-3.0-flash-fin:free"
+      - "minimax/minimax-m3:free"
+    max_output_tokens: 4096
+    allow_stream: true
