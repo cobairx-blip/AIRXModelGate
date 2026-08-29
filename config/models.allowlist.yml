@@ -1,0 +1,30 @@
+version: "0.1"
+
+models:
+  "cohere/north-mini-code:free":
+    class: "free"
+    roles: ["free-code", "auto"]
+  "inclusionai/ling-3.0-flash-fin:free":
+    class: "free"
+    roles: ["free-code", "auto"]
+  "minimax/minimax-m3:free":
+    class: "free"
+    roles: ["free-code", "auto"]
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free":
+    class: "free"
+    roles: ["free-reasoning"]
+  "nvidia/nemotron-3-super-120b-a12b:free":
+    class: "free"
+    roles: ["free-reasoning"]
+  "qwen/qwen3.8-27b":
+    class: "paid"
+    roles: ["coding"]
+  "deepseek/deepseek-v4-flash":
+    class: "paid"
+    roles: ["coding"]
+  "deepseek/deepseek-v4-flash-0731":
+    class: "paid"
+    roles: ["reasoning"]
+  "google/gemini-3.7-flash":
+    class: "paid"
+    roles: ["reasoning"]
